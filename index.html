@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NBA Traders Battery House, Amritsar. Explore batteries, automotive spare parts and accessories.">
+  <meta name="theme-color" content="#102b46">
+  <title>NBA Traders Battery House | Batteries & Auto Parts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#">
+    <img src="images/logo2-01.png" alt="NBA Traders Logo" class="brand-logo">
+    <span>
+      <strong>NBA TRADERS</strong>
+      <small>BATTERY HOUSE & AUTO PARTS</small>
+    </span>
+  </a>
+  <nav class="main-nav">
+    <a href="#catalogue">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-button" id="openCart" type="button">
+      Order List <span id="cartCount">0</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">TRUSTED AUTO PARTS WHOLESALER · AMRITSAR</p>
+      <h1>Powering your business.<span>Keeping India moving.</span></h1>
+      <p class="hero-description">
+        Welcome to NBA Traders Battery House. Explore our range of batteries,
+        automotive spare parts and accessories. Send your requirements directly
+        through WhatsApp and receive wholesale pricing.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-button" href="#catalogue">Explore Products →</a>
+        <a class="secondary-button" href="#contact">Contact Us</a>
+      </div>
+      <div class="hero-location">📍 Shop No. 116, AJ Towers, Court Road, Amritsar</div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-circle"></div>
+      <div class="hero-card">
+        <span class="hero-icon">🔋</span>
+        <p>NBA TRADERS</p>
+        <h2>BATTERY HOUSE &<br>SPARE PARTS</h2>
+        <span class="hero-tag">QUALITY · TRUST · SERVICE</span>
+      </div>
+      <div class="floating-label">Wholesale & Retail</div>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div><b>Quality Products</b><span>Trusted auto parts</span></div>
+    <div><b>Wholesale Supply</b><span>Retailer enquiries welcome</span></div>
+    <div><b>WhatsApp Ordering</b><span>Easy order enquiries</span></div>
+    <div><b>Amritsar, Punjab</b><span>Your local auto parts partner</span></div>
+  </section>
+
+  <section class="catalogue-section" id="catalogue">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">OUR PRODUCT RANGE</p>
+        <h2>Explore Our Catalogue</h2>
+        <p class="muted">Find batteries, spare parts and automotive accessories. Request wholesale prices directly from us.</p>
+      </div>
+    </div>
+
+    <section class="smart-finder" id="smartFinder">
+      <div class="smart-finder-heading">
+        <span class="finder-kicker">SMART PRODUCT FINDER</span>
+        <h2>Find the Right Product</h2>
+        <p>Choose a battery brand and size, or a spare-parts brand and individual part.</p>
+      </div>
+
+      <div class="finder-panels">
+        <div class="finder-panel battery-panel">
+          <div class="panel-icon">🔋</div>
+          <span class="panel-label">01 · BATTERIES</span>
+          <h3>Smart Battery Finder</h3>
+          
+
+
+          <p>Select your battery brand and size to find the right battery.</p>
+
+          <div class="finder-step"><strong>01</strong><span>Select Battery Brand</span></div>
+          <div id="brandChoices" class="choice-grid brand-choices"></div>
+
+          <div id="sizeSection" hidden>
+            <div class="finder-step"><strong>02</strong><span>Select Battery Size</span></div>
+            <div id="selectedBrandLabel"></div>
+            <div id="sizeChoices" class="choice-grid size-choices"></div>
+          </div>
+
+          <button type="button" id="resetFinder" class="finder-reset-button">Reset Battery Finder</button>
+        </div>
+
+        <div class="finder-panel spare-panel">
+          <div class="panel-icon">⚙️</div>
+          <span class="panel-label">02 · SPARE PARTS</span>
+          <h3>Smart Spare Parts Finder</h3>
+          <p>Select a spare-parts brand, then choose the individual part you need.</p>
+
+          <div class="finder-step"><strong>01</strong><span>Select Spare Parts Brand</span></div>
+          <div id="spareBrandChoices" class="choice-grid spare-brand-choices"></div>
+
+          <div id="sparePartSection" hidden>
+            <div class="finder-step"><strong>02</strong><span>Select Individual Spare Part</span></div>
+            <div id="selectedSpareBrandLabel" class="size-note"></div>
+            <div id="sparePartChoices" class="choice-grid spare-part-choices"></div>
+          </div>
+
+          <div id="spareResultsLabel" class="size-note" aria-live="polite"></div>
+          <button type="button" id="resetSpareFinder" class="finder-reset-button">Reset Spare Parts Finder</button>
+        </div>
+      </div>
+
+      <div class="finder-bottom-actions">
+        <button type="button" id="showAllBatteries" class="finder-all-button">Show All Products</button>
+      </div>
+    </section>
+
+    <div class="catalogue-tools">
+      <label class="search-wrap">
+        <span class="sr-only">Search products</span>
+        <input id="searchInput" type="search" placeholder="Search batteries, spare parts and accessories...">
+      </label>
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="">All Categories</option>
+      </select>
+      <select id="brandFilter" aria-label="Filter by brand">
+        <option value="">All Brands</option>
+      </select>
+      <button type="button" id="clearFilters" class="clear-button">Clear Filters</button>
+    </div>
+
+    <div class="result-line"><span id="resultCount">Loading products...</span></div>
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <span>🔍</span>
+      <h3>No Products Found</h3>
+      <p>Try another search or clear your filters.</p>
+    </div>
+  </section>
+
+  <section class="how-section" id="about">
+    <p class="eyebrow">SIMPLE ORDERING</p>
+    <h2>How to Order from NBA Traders</h2>
+    <div class="steps">
+      <article><span>01</span><h3>Browse Products</h3><p>Explore our batteries, spare parts and accessories. Add the products you require to your order list.</p></article>
+      <article><span>02</span><h3>Send Your Order</h3><p>Enter your shop name and town. Send your requirements directly through WhatsApp.</p></article>
+      <article><span>03</span><h3>Get Your Quotation</h3><p>Our team will confirm wholesale prices, stock availability and delivery details.</p></article>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div>
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>Looking for a specific battery or spare part?</h2>
+      <p>Contact NBA Traders Battery House. We are happy to help with your requirements.</p>
+      <p class="contact-address">Shop No. 116, AJ Towers, Court Road, INA Colony, Amritsar, Punjab 143001, India</p>
+      <p>Phone: +91 79860 53541</p>
+    </div>
+    <a class="light-button" id="contactWhatsApp" href="https://wa.me/917986053541" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+  </section>
+</main>
+
+<footer>
+  <a class="footer-brand" href="#">NBA TRADERS</a>
+  <span>Batteries & Automotive Spare Parts</span>
+  <span>© <span id="year"></span> NBA Traders Battery House</span>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Your order list" aria-hidden="true">
+  <div class="drawer-header">
+    <div><p class="eyebrow">YOUR SELECTION</p><h2>Order List</h2></div>
+    <button id="closeCart" class="close-button" type="button" aria-label="Close order list">×</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-footer">
+    <label for="retailerName">Shop Name</label>
+    <input id="retailerName" type="text" placeholder="Enter your shop name">
+    <label for="retailerTown">Town / District</label>
+    <input id="retailerTown" type="text" placeholder="Enter your town">
+    <button id="sendOrder" class="send-order-button" type="button">Send Order on WhatsApp →</button>
+  </div>
+</aside>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
