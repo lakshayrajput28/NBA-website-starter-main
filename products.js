@@ -74,7 +74,7 @@ window.PRODUCTS = [
     partName: "Foam Air Filter",
     partNumber: "MZ-SP-003",
     description: "Monozone automotive spare part",
-    image: "images/battery.jpg",
+    image: "Images/d.png",
     productType: "sparepart"
   },
 
