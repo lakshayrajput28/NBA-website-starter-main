@@ -2,41 +2,215 @@
 "use strict";
 
 window.PRODUCTS = [
-  // EXIDE BATTERIES
-  { name: "Exide Two Wheeler Battery", category: "Batteries", brand: "Exide", size: "2.5LB", voltage: "12V", partNumber: "2.5", description: "Two-wheeler battery", image: "images/battery.jpg", productType: "battery" },
-  { name: "Exide Two Wheeler Battery", category: "Batteries", brand: "Exide", size: "4LB", voltage: "12V", partNumber: "4LB", description: "Two-wheeler battery", image: "images/battery.jpg", productType: "battery" },
-  { name: "Exide Two Wheeler Battery", category: "Batteries", brand: "Exide", size: "5LB", voltage: "12V", partNumber: "5LB", description: "Two-wheeler battery", image: "images/battery.jpg", productType: "battery" },
-  { name: "Exide Two Wheeler Battery", category: "Batteries", brand: "Exide", size: "ZLZ7", voltage: "12V", partNumber: "XLZ7", description: "Two-wheeler battery", image: "images/battery.jpg", productType: "battery" },
-  { name: "Exide Two Wheeler Battery", category: "Batteries", brand: "Exide", size: "9LB", voltage: "12V", partNumber: "9LB", description: "Two-wheeler battery", image: "images/battery.jpg", productType: "battery" },
-  { name: "Exide Two Wheeler Battery", category: "Batteries", brand: "Exide", size: "14LB", voltage: "12V", partNumber: "14LB", description: "Two-wheeler battery", image: "images/battery.jpg", productType: "battery" },
 
+  // ==========================================
+  // EXIDE BATTERIES
+  // ==========================================
+
+  {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "2.5LB",
+    voltage: "12V",
+    partNumber: "2.5",
+    description: "Two-wheeler battery",
+    image: "./images/",
+    productType: "battery"
+  },
+
+  {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "4LB",
+    voltage: "12V",
+    partNumber: "4LB",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "5LB",
+    voltage: "12V",
+    partNumber: "5LB",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "ZLZ7",
+    voltage: "12V",
+    partNumber: "XLZ7",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "9LB",
+    voltage: "12V",
+    partNumber: "9LB",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "14LB",
+    voltage: "12V",
+    partNumber: "14LB",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  // ==========================================
   // MONOZONE BATTERIES
-  ...["2.5LB", "4LB", "5LB", "7LB", "9LB"].map(size => ({
+  // ==========================================
+
+  {
     name: "Monozone Two Wheeler Battery",
     category: "Batteries",
     brand: "Monozone",
-    size,
+    size: "2.5LB",
     voltage: "12V",
     partNumber: "Monozone-001",
     description: "Two-wheeler battery",
     image: "images/battery.jpg",
     productType: "battery"
-  })),
+  },
 
+  {
+    name: "Monozone Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Monozone",
+    size: "4LB",
+    voltage: "12V",
+    partNumber: "Monozone-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Monozone Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Monozone",
+    size: "5LB",
+    voltage: "12V",
+    partNumber: "Monozone-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Monozone Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Monozone",
+    size: "7LB",
+    voltage: "12V",
+    partNumber: "Monozone-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Monozone Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Monozone",
+    size: "9LB",
+    voltage: "12V",
+    partNumber: "Monozone-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  // ==========================================
   // AMARON BATTERIES
-  ...["2.5LB", "4LB", "5LB", "7LB", "9LB"].map(size => ({
+  // ==========================================
+
+  {
     name: "Amaron Two Wheeler Battery",
     category: "Batteries",
     brand: "Amaron",
-    size,
+    size: "2.5LB",
     voltage: "12V",
     partNumber: "Amaron-001",
     description: "Two-wheeler battery",
     image: "images/battery.jpg",
     productType: "battery"
-  })),
+  },
 
-  // SPARE PARTS
+  {
+    name: "Amaron Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Amaron",
+    size: "4LB",
+    voltage: "12V",
+    partNumber: "Amaron-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Amaron Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Amaron",
+    size: "5LB",
+    voltage: "12V",
+    partNumber: "Amaron-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Amaron Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Amaron",
+    size: "7LB",
+    voltage: "12V",
+    partNumber: "Amaron-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  {
+    name: "Amaron Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Amaron",
+    size: "9LB",
+    voltage: "12V",
+    partNumber: "Amaron-001",
+    description: "Two-wheeler battery",
+    image: "images/battery.jpg",
+    productType: "battery"
+  },
+
+  // ==========================================
+  // HERO SPARE PARTS
+  // ==========================================
+
   {
     name: "Hero Air Filter",
     category: "Spare Parts",
@@ -47,6 +221,11 @@ window.PRODUCTS = [
     image: "images/battery.jpg",
     productType: "sparepart"
   },
+
+  // ==========================================
+  // MONOZONE SPARE PARTS
+  // ==========================================
+
   {
     name: "Monozone Air Filter",
     category: "Spare Parts",
@@ -57,6 +236,7 @@ window.PRODUCTS = [
     image: "images/battery.jpg",
     productType: "sparepart"
   },
+
   {
     name: "Monozone Clutch Plate",
     category: "Spare Parts",
@@ -64,9 +244,10 @@ window.PRODUCTS = [
     partName: "Clutch Plate",
     partNumber: "MZ-SP-002",
     description: "Monozone automotive spare part",
-    image: "images/battery.jpg",
+    image: "images/logo2-01.png",
     productType: "sparepart"
   },
+
   {
     name: "Monozone Foam Air Filter",
     category: "Spare Parts",
@@ -74,11 +255,14 @@ window.PRODUCTS = [
     partName: "Foam Air Filter",
     partNumber: "MZ-SP-003",
     description: "Monozone automotive spare part",
-    image: "Images/d.png",
+    image: "images/d.png",
     productType: "sparepart"
   },
 
+  // ==========================================
   // ACCESSORIES
+  // ==========================================
+
   {
     name: "Automotive Accessories",
     category: "Accessories",
@@ -89,4 +273,5 @@ window.PRODUCTS = [
     image: "images/battery.jpg",
     productType: "sparepart"
   }
+
 ];
