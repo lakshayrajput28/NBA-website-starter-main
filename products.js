@@ -6,28 +6,26 @@ window.PRODUCTS = [
   // ==========================================
   // EXIDE BATTERIES
   // ==========================================
-
-  {
-    name: "Exide Two Wheeler Battery",
-    category: "Batteries",
-    brand: "Exide",
-    size: "2.5LB",
-    voltage: "12V",
-    partNumber: "2.5",
-    description: "Two-wheeler battery",
-    image: "./images/2.5LB.jpg",
-    productType: "battery"
-  },
-
+{
+  name: "Exide Two Wheeler Battery",
+  category: "Batteries",
+  brand: "Exide",
+  size: "2.5LB",
+  voltage: "12V",
+  partNumber: "NBA-B-0101",
+  description: "Two-wheeler battery",
+  image: "images/2.5.jpg",
+  productType: "battery"
+},
   {
     name: "Exide Two Wheeler Battery",
     category: "Batteries",
     brand: "Exide",
     size: "4LB",
     voltage: "12V",
-    partNumber: "4LB",
+    partNumber: "NBA-B-0102",
     description: "Two-wheeler battery",
-    image: "images/battery.jpg",
+    image: "images/4.jpeg",
     productType: "battery"
   },
 
@@ -37,21 +35,34 @@ window.PRODUCTS = [
     brand: "Exide",
     size: "5LB",
     voltage: "12V",
-    partNumber: "5LB",
+    partNumber: "NBA-B-0103",
     description: "Two-wheeler battery",
-    image: "images/battery.jpg",
+    image: "images/5.jpeg",
     productType: "battery"
   },
+
+   {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "XLTZ5",
+    voltage: "12V",
+    partNumber: "NBA-B-0104",
+    description: "Two-wheeler battery",
+    image: "images/4.5.jpeg",
+    productType: "battery"
+  },
+
 
   {
     name: "Exide Two Wheeler Battery",
     category: "Batteries",
     brand: "Exide",
-    size: "ZLZ7",
+    size: "7LB",
     voltage: "12V",
-    partNumber: "XLZ7",
+    partNumber: "NBA-B-0105",
     description: "Two-wheeler battery",
-    image: "images/battery.jpg",
+    image: "images/7.jpeg",
     productType: "battery"
   },
 
@@ -61,21 +72,44 @@ window.PRODUCTS = [
     brand: "Exide",
     size: "9LB",
     voltage: "12V",
-    partNumber: "9LB",
+    partNumber: "NBA-B-0106",
     description: "Two-wheeler battery",
-    image: "images/battery.jpg",
+    image: "images/9.jpeg",
     productType: "battery"
   },
 
+    {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "XLTZ-9",
+    voltage: "12V",
+    partNumber: "NBA-B-0107",
+    description: "Two-wheeler battery",
+    image: "images/Z9.JPEG",
+    productType: "battery"
+  },
+
+    {
+    name: "Exide Two Wheeler Battery",
+    category: "Batteries",
+    brand: "Exide",
+    size: "9LB",
+    voltage: "12V",
+    partNumber: "NBA-B-0108",
+    description: "Two-wheeler battery",
+    image: "images/8.5.jpeg",
+    productType: "battery"
+  },
   {
     name: "Exide Two Wheeler Battery",
     category: "Batteries",
     brand: "Exide",
     size: "14LB",
     voltage: "12V",
-    partNumber: "14LB",
+    partNumber: "NBA-B-0109",
     description: "Two-wheeler battery",
-    image: "images/battery.jpg",
+    image: "images/14.jpeg",
     productType: "battery"
   },
 

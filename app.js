@@ -55,6 +55,8 @@ const cartDrawer = $("cartDrawer");
 const drawerBackdrop = $("drawerBackdrop");
 const openCartButton = $("openCart");
 const closeCartButton = $("closeCart");
+const continueShoppingButton = $("continueShopping");
+
 const cartItems = $("cartItems");
 const cartCount = $("cartCount");
 
@@ -69,6 +71,8 @@ const sendOrderButton = $("sendOrder");
 let selectedBatteryBrand = "";
 let selectedSpareBrand = "";
 let filteredProducts = [...products];
+
+let shoppingReturn = null;
 
 // ==================================================
 // PRODUCT HELPERS
@@ -93,23 +97,22 @@ function getProductTitle(product) {
 }
 
 // ==================================================
-// IMAGE PATH FIX
+// IMAGE PATH
 // SUPPORTS MULTIPLE WORDS AND SPACES
 // ==================================================
 
 function getProductImage(product) {
+
   const path = String(
     product.image || "images/battery.jpg"
   )
     .trim()
     .replace(/\\/g, "/");
 
-  // Allow external image URLs
   if (/^(https?:|data:|blob:)/i.test(path)) {
     return path;
   }
 
-  // Support spaces and special characters
   return path
     .split("/")
     .map(segment => {
@@ -129,9 +132,12 @@ function getProductImage(product) {
 // ==================================================
 
 function getProductDetails(product) {
+
   const details = [];
 
-  if (product.brand) details.push(product.brand);
+  if (product.brand) {
+    details.push(product.brand);
+  }
 
   if (product.size) {
     details.push("Size: " + product.size);
@@ -153,6 +159,7 @@ function getProductDetails(product) {
 }
 
 function getUniqueValues(list) {
+
   return [...new Set(
     list
       .filter(value =>
@@ -168,7 +175,9 @@ function getUniqueValues(list) {
 // ==================================================
 
 function populateCatalogueFilters() {
+
   if (categoryFilter) {
+
     const categories = getUniqueValues(
       products.map(product => product.category)
     );
@@ -183,6 +192,7 @@ function populateCatalogueFilters() {
     categoryFilter.appendChild(allCategories);
 
     categories.forEach(category => {
+
       const option = document.createElement("option");
 
       option.value = category;
@@ -193,6 +203,7 @@ function populateCatalogueFilters() {
   }
 
   if (brandFilter) {
+
     const brands = getUniqueValues(
       products.map(product => product.brand)
     );
@@ -207,6 +218,7 @@ function populateCatalogueFilters() {
     brandFilter.appendChild(allBrands);
 
     brands.forEach(brand => {
+
       const option = document.createElement("option");
 
       option.value = brand;
@@ -218,23 +230,27 @@ function populateCatalogueFilters() {
 }
 
 function getBatteryBrands() {
+
   return getUniqueValues(
     products.filter(isBattery).map(product => product.brand)
   );
 }
 
 function getSpareBrands() {
+
   return getUniqueValues(
     products.filter(isSparePart).map(product => product.brand)
   );
 }
 
 // ==================================================
-// CART STORAGE
+// LOAD AND SAVE CART
 // ==================================================
 
 function loadCart() {
+
   try {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) return [];
@@ -252,7 +268,9 @@ function loadCart() {
     );
 
   } catch (error) {
+
     console.error("Cart loading error:", error);
+
     return [];
   }
 }
@@ -260,78 +278,175 @@ function loadCart() {
 let orderList = loadCart();
 
 function saveCart() {
+
   try {
+
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify(orderList)
     );
+
   } catch (error) {
+
     console.error("Cart saving error:", error);
   }
 }
 
 // ==================================================
-// OPEN AND CLOSE CART
+// OPEN ORDER DRAWER
+// SAVE CURRENT SCROLL POSITION
 // ==================================================
 
-function openOrderDrawer() {
-  if (cartDrawer) {
-    cartDrawer.classList.add("open");
-    cartDrawer.setAttribute("aria-hidden", "false");
+function openOrderDrawer(returnTarget) {
+
+  if (!cartDrawer || cartDrawer.classList.contains("open")) {
+    return;
   }
 
+  shoppingReturn = {
+    x: window.scrollX,
+    y: window.scrollY,
+
+    target: returnTarget instanceof HTMLElement
+      ? returnTarget
+      : document.activeElement
+  };
+
+  cartDrawer.classList.add("open");
+
+  cartDrawer.setAttribute("aria-hidden", "false");
+
   if (drawerBackdrop) {
+
     drawerBackdrop.hidden = false;
+
     drawerBackdrop.classList.add("show");
   }
 
   document.body.classList.add("cart-open");
+
+  const focusButton =
+    continueShoppingButton || closeCartButton;
+
+  if (focusButton) {
+    focusButton.focus({ preventScroll: true });
+  }
 }
 
+// ==================================================
+// CLOSE ORDER DRAWER
+// CONTINUE SHOPPING
+// RESTORE EXACT PRODUCT LOCATION
+// ==================================================
+
 function closeOrderDrawer() {
-  if (cartDrawer) {
-    cartDrawer.classList.remove("open");
-    cartDrawer.setAttribute("aria-hidden", "true");
+
+  if (!cartDrawer || !cartDrawer.classList.contains("open")) {
+    return;
   }
 
+  // Save all products before closing the order list
+
+  saveCart();
+
+  const previous = shoppingReturn;
+
+  cartDrawer.classList.remove("open");
+
   if (drawerBackdrop) {
+
     drawerBackdrop.classList.remove("show");
+
     drawerBackdrop.hidden = true;
   }
 
   document.body.classList.remove("cart-open");
+
+  // Return to previously selected product
+
+  if (previous) {
+
+    if (
+      previous.target instanceof HTMLElement &&
+      previous.target.isConnected
+    ) {
+      previous.target.focus({
+        preventScroll: true
+      });
+    }
+
+    window.scrollTo({
+      left: previous.x,
+      top: previous.y,
+      behavior: "instant"
+    });
+  }
+
+  cartDrawer.setAttribute("aria-hidden", "true");
+
+  shoppingReturn = null;
 }
 
+// ==================================================
+// CART BUTTON EVENTS
+// ==================================================
+
 if (openCartButton) {
-  openCartButton.addEventListener(
-    "click",
-    openOrderDrawer
-  );
+
+  openCartButton.addEventListener("click", event => {
+
+    openOrderDrawer(event.currentTarget);
+  });
 }
 
 if (closeCartButton) {
+
   closeCartButton.addEventListener(
     "click",
     closeOrderDrawer
   );
 }
 
+if (continueShoppingButton) {
+
+  continueShoppingButton.addEventListener(
+    "click",
+    closeOrderDrawer
+  );
+}
+
 if (drawerBackdrop) {
+
   drawerBackdrop.addEventListener(
     "click",
     closeOrderDrawer
   );
 }
 
+document.addEventListener("keydown", event => {
+
+  if (
+    event.key === "Escape" &&
+    cartDrawer?.classList.contains("open")
+  ) {
+    closeOrderDrawer();
+  }
+});
+
 // ==================================================
-// ADD PRODUCT TO CART
+// ADD PRODUCT TO ORDER LIST
 // ==================================================
 
-function addToOrder(product) {
+function addToOrder(product, returnTarget) {
+
   const productIndex = products.indexOf(product);
 
   if (productIndex === -1) {
-    console.error("Cannot add product: product not found.");
+
+    console.error(
+      "Cannot add product: product not found."
+    );
+
     return;
   }
 
@@ -340,24 +455,32 @@ function addToOrder(product) {
   );
 
   if (existingItem) {
+
     existingItem.quantity++;
+
   } else {
+
     orderList.push({
       productIndex,
       quantity: 1
     });
   }
 
+  // Automatically save selected product
+
   saveCart();
+
   updateCart();
-  openOrderDrawer();
+
+  openOrderDrawer(returnTarget);
 }
 
 // ==================================================
-// QUANTITY CONTROLS
+// INCREASE QUANTITY
 // ==================================================
 
 function increaseQuantity(productIndex) {
+
   const item = orderList.find(
     entry => entry.productIndex === productIndex
   );
@@ -367,10 +490,16 @@ function increaseQuantity(productIndex) {
   item.quantity++;
 
   saveCart();
+
   updateCart();
 }
 
+// ==================================================
+// DECREASE QUANTITY
+// ==================================================
+
 function decreaseQuantity(productIndex) {
+
   const item = orderList.find(
     entry => entry.productIndex === productIndex
   );
@@ -380,29 +509,38 @@ function decreaseQuantity(productIndex) {
   item.quantity--;
 
   if (item.quantity <= 0) {
+
     orderList = orderList.filter(
       entry => entry.productIndex !== productIndex
     );
   }
 
   saveCart();
+
   updateCart();
 }
 
+// ==================================================
+// REMOVE PRODUCT
+// ==================================================
+
 function removeFromOrder(productIndex) {
+
   orderList = orderList.filter(
     item => item.productIndex !== productIndex
   );
 
   saveCart();
+
   updateCart();
 }
 
 // ==================================================
-// DISPLAY CART
+// DISPLAY ORDER LIST
 // ==================================================
 
 function updateCart() {
+
   if (!cartItems) return;
 
   const totalQuantity = orderList.reduce(
@@ -411,100 +549,146 @@ function updateCart() {
   );
 
   if (cartCount) {
+
     cartCount.textContent = totalQuantity;
   }
 
   cartItems.replaceChildren();
 
   if (!orderList.length) {
+
     const message = document.createElement("p");
 
     message.className = "empty-cart-message";
+
     message.textContent =
       "Your order list is empty. Add products to get started.";
 
     cartItems.appendChild(message);
+
     return;
   }
 
   orderList.forEach(item => {
+
     const product = products[item.productIndex];
 
     if (!product) return;
 
     const cartItem = document.createElement("div");
+
     cartItem.className = "cart-item";
 
     const details = document.createElement("div");
+
     details.className = "cart-item-details";
 
     const title = document.createElement("h4");
+
     title.textContent = getProductTitle(product);
 
     const information = document.createElement("p");
+
     information.textContent = getProductDetails(product);
 
     details.append(title, information);
 
     const controls = document.createElement("div");
+
     controls.className = "cart-item-controls";
+
+    // Minus button
 
     const minus = document.createElement("button");
 
     minus.type = "button";
+
     minus.className = "quantity-btn";
+
     minus.textContent = "−";
-    minus.setAttribute("aria-label", "Decrease quantity");
+
+    minus.setAttribute(
+      "aria-label",
+      "Decrease quantity"
+    );
 
     minus.addEventListener("click", () => {
+
       decreaseQuantity(item.productIndex);
     });
+
+    // Quantity
 
     const quantity = document.createElement("span");
 
     quantity.className = "cart-quantity";
+
     quantity.textContent = item.quantity;
+
+    // Plus button
 
     const plus = document.createElement("button");
 
     plus.type = "button";
+
     plus.className = "quantity-btn";
+
     plus.textContent = "+";
-    plus.setAttribute("aria-label", "Increase quantity");
+
+    plus.setAttribute(
+      "aria-label",
+      "Increase quantity"
+    );
 
     plus.addEventListener("click", () => {
+
       increaseQuantity(item.productIndex);
     });
+
+    // Remove button
 
     const remove = document.createElement("button");
 
     remove.type = "button";
+
     remove.className = "remove-item";
+
     remove.textContent = "Remove";
 
     remove.addEventListener("click", () => {
+
       removeFromOrder(item.productIndex);
     });
 
-    controls.append(minus, quantity, plus, remove);
+    controls.append(
+      minus,
+      quantity,
+      plus,
+      remove
+    );
 
-    cartItem.append(details, controls);
+    cartItem.append(
+      details,
+      controls
+    );
 
     cartItems.appendChild(cartItem);
   });
 }
 
 // ==================================================
-// PRODUCT CARD
+// CREATE PRODUCT CARD
 // ==================================================
 
 function createProductCard(product) {
+
   const card = document.createElement("article");
 
   card.className = "product-card";
+
   card.tabIndex = 0;
 
-  // PRODUCT IMAGE
+  // Product image
 
   const imageWrapper = document.createElement("div");
 
@@ -513,17 +697,20 @@ function createProductCard(product) {
   const image = document.createElement("img");
 
   image.alt = getProductTitle(product);
+
   image.loading = "lazy";
 
-  // IMAGE ERROR HANDLING
+  // Image error handling
 
   image.addEventListener("error", () => {
+
     console.warn(
       "Product image not found:",
       product.image
     );
 
     image.removeAttribute("src");
+
     image.alt = "Product image unavailable";
 
   }, { once: true });
@@ -532,7 +719,7 @@ function createProductCard(product) {
 
   imageWrapper.appendChild(image);
 
-  // PRODUCT INFORMATION
+  // Product information
 
   const information = document.createElement("div");
 
@@ -541,6 +728,7 @@ function createProductCard(product) {
   const category = document.createElement("span");
 
   category.className = "product-category";
+
   category.textContent = product.category || "";
 
   const title = document.createElement("h3");
@@ -558,19 +746,24 @@ function createProductCard(product) {
   const details = document.createElement("p");
 
   details.className = "product-details";
+
   details.textContent = getProductDetails(product);
 
-  // ADD TO ORDER BUTTON
+  // Add to order button
 
   const addButton = document.createElement("button");
 
   addButton.type = "button";
+
   addButton.className = "add-to-cart";
+
   addButton.textContent = "Add to Order List";
 
   addButton.addEventListener("click", event => {
+
     event.stopPropagation();
-    addToOrder(product);
+
+    addToOrder(product, event.currentTarget);
   });
 
   information.append(
@@ -581,19 +774,28 @@ function createProductCard(product) {
     addButton
   );
 
-  card.append(imageWrapper, information);
+  card.append(
+    imageWrapper,
+    information
+  );
 
-  card.addEventListener("click", () => {
-    addToOrder(product);
+  // Click anywhere on product card
+
+  card.addEventListener("click", event => {
+
+    addToOrder(product, event.currentTarget);
   });
 
   card.addEventListener("keydown", event => {
+
     if (
       (event.key === "Enter" || event.key === " ") &&
       event.target === card
     ) {
+
       event.preventDefault();
-      addToOrder(product);
+
+      addToOrder(product, event.currentTarget);
     }
   });
 
@@ -605,23 +807,28 @@ function createProductCard(product) {
 // ==================================================
 
 function renderProducts() {
+
   if (!productGrid) return;
 
   productGrid.replaceChildren();
 
   filteredProducts.forEach(product => {
+
     productGrid.appendChild(
       createProductCard(product)
     );
   });
 
   if (resultCount) {
+
     resultCount.textContent =
       filteredProducts.length + " products found";
   }
 
   if (emptyState) {
-    emptyState.hidden = filteredProducts.length > 0;
+
+    emptyState.hidden =
+      filteredProducts.length > 0;
   }
 }
 
@@ -630,6 +837,7 @@ function renderProducts() {
 // ==================================================
 
 function applyFilters() {
+
   const searchTerm = searchInput
     ? searchInput.value.trim().toLowerCase()
     : "";
@@ -681,22 +889,37 @@ function applyFilters() {
 }
 
 if (searchInput) {
-  searchInput.addEventListener("input", applyFilters);
+
+  searchInput.addEventListener(
+    "input",
+    applyFilters
+  );
 }
 
 if (categoryFilter) {
-  categoryFilter.addEventListener("change", applyFilters);
+
+  categoryFilter.addEventListener(
+    "change",
+    applyFilters
+  );
 }
 
 if (brandFilter) {
-  brandFilter.addEventListener("change", applyFilters);
+
+  brandFilter.addEventListener(
+    "change",
+    applyFilters
+  );
 }
 
 if (clearFiltersButton) {
+
   clearFiltersButton.addEventListener("click", () => {
 
     if (searchInput) searchInput.value = "";
+
     if (categoryFilter) categoryFilter.value = "";
+
     if (brandFilter) brandFilter.value = "";
 
     applyFilters();
@@ -704,29 +927,36 @@ if (clearFiltersButton) {
 }
 
 // ==================================================
-// BATTERY FINDER
+// BATTERY BRAND FINDER
 // ==================================================
 
 function renderBatteryBrands() {
+
   if (!brandChoices) return;
 
   brandChoices.replaceChildren();
 
   getBatteryBrands().forEach(brand => {
+
     const button = document.createElement("button");
 
     button.type = "button";
+
     button.className = "finder-choice";
+
     button.textContent = brand;
 
     if (selectedBatteryBrand === brand) {
+
       button.classList.add("active");
     }
 
     button.addEventListener("click", () => {
+
       selectedBatteryBrand = brand;
 
       renderBatteryBrands();
+
       renderBatterySizes();
     });
 
@@ -734,49 +964,71 @@ function renderBatteryBrands() {
   });
 }
 
+// ==================================================
+// BATTERY SIZE FINDER
+// ==================================================
+
 function renderBatterySizes() {
+
   if (!sizeChoices) return;
 
   sizeChoices.replaceChildren();
 
   if (!selectedBatteryBrand) {
-    if (sizeSection) sizeSection.hidden = true;
+
+    if (sizeSection) {
+
+      sizeSection.hidden = true;
+    }
+
     return;
   }
 
   const matchingProducts = products.filter(product =>
+
     isBattery(product) &&
     product.brand === selectedBatteryBrand
   );
 
   const sizes = getUniqueValues(
+
     matchingProducts.map(product => product.size)
   );
 
   if (sizeSection) {
+
     sizeSection.hidden = false;
   }
 
   if (selectedBrandLabel) {
+
     selectedBrandLabel.textContent =
       "Available sizes for " + selectedBatteryBrand;
   }
 
   sizes.forEach(size => {
+
     const button = document.createElement("button");
 
     button.type = "button";
+
     button.className = "finder-choice";
+
     button.textContent = size;
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
 
       const matchingProduct = matchingProducts.find(
+
         product => product.size === size
       );
 
       if (matchingProduct) {
-        addToOrder(matchingProduct);
+
+        addToOrder(
+          matchingProduct,
+          event.currentTarget
+        );
       }
     });
 
@@ -784,18 +1036,26 @@ function renderBatterySizes() {
   });
 }
 
+// ==================================================
+// RESET BATTERY FINDER
+// ==================================================
+
 function resetBatteryFinder() {
+
   selectedBatteryBrand = "";
 
   if (sizeSection) {
+
     sizeSection.hidden = true;
   }
 
   if (selectedBrandLabel) {
+
     selectedBrandLabel.textContent = "";
   }
 
   if (sizeChoices) {
+
     sizeChoices.replaceChildren();
   }
 
@@ -803,7 +1063,9 @@ function resetBatteryFinder() {
 }
 
 if (resetFinderButton) {
+
   resetFinderButton.addEventListener(
+
     "click",
     resetBatteryFinder
   );
@@ -814,10 +1076,13 @@ if (resetFinderButton) {
 // ==================================================
 
 if (showAllProductsButton) {
+
   showAllProductsButton.addEventListener("click", () => {
 
     if (searchInput) searchInput.value = "";
+
     if (categoryFilter) categoryFilter.value = "";
+
     if (brandFilter) brandFilter.value = "";
 
     filteredProducts = [...products];
@@ -827,10 +1092,11 @@ if (showAllProductsButton) {
 }
 
 // ==================================================
-// SPARE PARTS FINDER
+// SPARE PARTS BRAND FINDER
 // ==================================================
 
 function renderSpareBrands() {
+
   if (!spareBrandChoices) return;
 
   spareBrandChoices.replaceChildren();
@@ -840,10 +1106,13 @@ function renderSpareBrands() {
     const button = document.createElement("button");
 
     button.type = "button";
+
     button.className = "finder-choice";
+
     button.textContent = brand;
 
     if (selectedSpareBrand === brand) {
+
       button.classList.add("active");
     }
 
@@ -852,6 +1121,7 @@ function renderSpareBrands() {
       selectedSpareBrand = brand;
 
       renderSpareBrands();
+
       renderSpareParts();
     });
 
@@ -859,13 +1129,20 @@ function renderSpareBrands() {
   });
 }
 
+// ==================================================
+// INDIVIDUAL SPARE PARTS
+// ==================================================
+
 function renderSpareParts() {
+
   if (!sparePartChoices) return;
 
   sparePartChoices.replaceChildren();
 
   if (!selectedSpareBrand) {
+
     if (sparePartSection) {
+
       sparePartSection.hidden = true;
     }
 
@@ -873,20 +1150,24 @@ function renderSpareParts() {
   }
 
   const matchingProducts = products.filter(product =>
+
     isSparePart(product) &&
     product.brand === selectedSpareBrand
   );
 
   if (sparePartSection) {
+
     sparePartSection.hidden = false;
   }
 
   if (selectedSpareBrandLabel) {
+
     selectedSpareBrandLabel.textContent =
       "Available parts for " + selectedSpareBrand;
   }
 
   if (spareResultsLabel) {
+
     spareResultsLabel.textContent = "IN STOCK";
   }
 
@@ -895,35 +1176,50 @@ function renderSpareParts() {
     const button = document.createElement("button");
 
     button.type = "button";
-    button.className = "finder-choice spare-part-choice";
+
+    button.className =
+      "finder-choice spare-part-choice";
 
     button.textContent =
       product.partName || getProductTitle(product);
 
-    button.addEventListener("click", () => {
-      addToOrder(product);
+    button.addEventListener("click", event => {
+
+      addToOrder(
+        product,
+        event.currentTarget
+      );
     });
 
     sparePartChoices.appendChild(button);
   });
 }
 
+// ==================================================
+// RESET SPARE PARTS FINDER
+// ==================================================
+
 function resetSpareFinder() {
+
   selectedSpareBrand = "";
 
   if (sparePartSection) {
+
     sparePartSection.hidden = true;
   }
 
   if (selectedSpareBrandLabel) {
+
     selectedSpareBrandLabel.textContent = "";
   }
 
   if (spareResultsLabel) {
+
     spareResultsLabel.textContent = "";
   }
 
   if (sparePartChoices) {
+
     sparePartChoices.replaceChildren();
   }
 
@@ -931,19 +1227,22 @@ function resetSpareFinder() {
 }
 
 if (resetSpareFinderButton) {
+
   resetSpareFinderButton.addEventListener(
+
     "click",
     resetSpareFinder
   );
 }
 
 // ==================================================
-// WHATSAPP ORDER
+// SEND ORDER THROUGH WHATSAPP
 // ==================================================
 
 function sendOrderToWhatsApp() {
 
   if (orderList.length === 0) {
+
     alert(
       "Your order list is empty. Please add products first."
     );
@@ -960,6 +1259,7 @@ function sendOrderToWhatsApp() {
     : "";
 
   if (!shop) {
+
     alert("Please enter your shop name.");
 
     if (retailerName) retailerName.focus();
@@ -968,6 +1268,7 @@ function sendOrderToWhatsApp() {
   }
 
   if (!town) {
+
     alert("Please enter your town or district.");
 
     if (retailerTown) retailerTown.focus();
@@ -1005,18 +1306,22 @@ function sendOrderToWhatsApp() {
       (product.brand || "N/A");
 
     if (product.size) {
+
       message += "\nSize: " + product.size;
     }
 
     if (product.partName) {
+
       message += "\nPart: " + product.partName;
     }
 
     if (product.voltage) {
+
       message += "\nVoltage: " + product.voltage;
     }
 
     if (product.partNumber) {
+
       message += "\nPart Number: " + product.partNumber;
     }
 
@@ -1024,6 +1329,7 @@ function sendOrderToWhatsApp() {
   });
 
   const totalQuantity = orderList.reduce(
+
     (total, item) => total + item.quantity,
     0
   );
@@ -1035,16 +1341,22 @@ function sendOrderToWhatsApp() {
   message += "\n\nThank you!";
 
   const url =
+
     "https://wa.me/" +
+
     WHATSAPP_NUMBER +
+
     "?text=" +
+
     encodeURIComponent(message);
 
   window.open(url, "_blank");
 }
 
 if (sendOrderButton) {
+
   sendOrderButton.addEventListener(
+
     "click",
     sendOrderToWhatsApp
   );
@@ -1063,20 +1375,36 @@ function initializeWebsite() {
   renderProducts();
 
   renderBatteryBrands();
+
   renderBatterySizes();
 
   renderSpareBrands();
+
   renderSpareParts();
 
   updateCart();
 
   if (cartDrawer) {
-    cartDrawer.setAttribute("aria-hidden", "true");
+
+    cartDrawer.setAttribute(
+      "aria-hidden",
+      "true"
+    );
   }
 
   if (drawerBackdrop) {
+
     drawerBackdrop.hidden = true;
   }
+
+  if ($("year")) {
+
+    $("year").textContent = new Date().getFullYear();
+  }
 }
+
+// ==================================================
+// START WEBSITE
+// ==================================================
 
 initializeWebsite();
