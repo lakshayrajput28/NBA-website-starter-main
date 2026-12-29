@@ -15,7 +15,7 @@ window.PRODUCTS = [
     voltage: "12V",
     partNumber: "2.5",
     description: "Two-wheeler battery",
-    image: "./images/",
+    image: "./images/2.5LB.jpg",
     productType: "battery"
   },
 
